@@ -1,0 +1,16 @@
+name: Release the free sheet
+on:
+  push:
+    branches: [main]
+    paths: [that-file-free-sheet.pdf]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release create "sheet-$(date +%Y%m%d)-${{ github.run_number }}" that-file-free-sheet.pdf --title "Free sheet, $(date +%F)" --notes "Two pages, fillable or printable." --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
